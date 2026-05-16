@@ -78,7 +78,6 @@ body_input = st.text_area("Email Content", body)
 
 urls_input = st.text_input("Links", urls)
 
-receiver_input = st.text_input("Sender Email", receiver)
 
 # prediction
 if st.button("Check Email"):
@@ -87,8 +86,7 @@ if st.button("Check Email"):
         len(subject_input),
         len(body_input),
         1 if "http" in urls_input else 0,
-        1 if subject_input == "" else 0,
-        1 if receiver_input == "" else 0
+        1 if subject_input == "" else 0
     ]], columns=X.columns)
 
     prediction = model.predict(input_data)
